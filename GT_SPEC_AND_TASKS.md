@@ -8,11 +8,12 @@
 
 | 项目 | 交付基准 |
 | --- | --- |
-| 文件与运行环境 | [gt_espresso_machine.blend](gt_espresso_machine.blend) · Blender 4.5.18 LTS · 构建标识 `4b433dc91dcc` |
+| 文件与运行环境 | [gt_espresso_machine.blend](gt_espresso_machine.blend) · Blender 4.5.18 LTS · 构建标识 `4b433dc91dcc`（内置 Python 3.11.15；文档审计 Python 3.12；媒体编码 FFmpeg 9.0.2） |
 | 单位与方向 | 公制，1 BU = 1 m，界面以毫米显示。X 向右、−Y 朝机身正前方、Z 向上，支承地面为 Z = 0 |
 | F1 实测外包尺寸 | X × Y × Z = **321.64 × 397.34 × 384.35 mm**，含手柄、机脚及突出件 |
 | 产品几何 | 5 个产品集合，61 个独立网格数据块，F1 经修改器求值共 **277,093 个多边形面** |
 | 可编辑结构 | 12 种产品 PBR 材质，80 个未应用修改器，4 组机械机构，5 个 `LOCAL` 限位 |
+| 动画 / Rig / Simulation / Geometry Nodes | **动画（Animation）**：是（F1–F120，24 fps 原生关键帧）<br>**Rig**：是（机械空对象枢轴 + 5 个 `LOCAL` 限位约束，不含骨骼 Armature）<br>**Simulation**：否（未启用物理仿真缓存）<br>**Geometry Nodes**：否（全部结构采用原生网格与 80 个未应用修改器） |
 | 时间与画幅 | F1–F120，24 fps，5 s，1920 × 1080，100% 输出，方形像素 |
 | 渲染 | Cycles，AgX。主工程保存的采样值为 48，成片脚本将静态图和动画的采样上限分别设为 256 和 64，启用自适应采样 |
 
@@ -27,7 +28,7 @@
 | `01_Chassis_InnerOuter` | 19 | **底座与侧架**　`BasePan`、`RubberFeet`、`SideSkin_L`、`SideSkin_R`、`InnerFrame`<br>**外覆与隔热**　`RearVentPanel`、`FrontFascia`、`Splashback`、`CupWarmerDeck`、`HeatShield`<br>**锅炉与测温**　`Boiler_Brew`、`Boiler_Steam`、`Probe_Brew`、`Probe_Steam`<br>**供水与管路**　`PumpAssembly`、`FeedManifold`、`Pipe_Brew`、`Pipe_Steam`、`Pipe_HotWater` |
 | `02_BrewGroup_Portafilter` | 11 | **冲煮头**　`GroupHead`、`BayonetCollar`、`ShowerScreen`、`GroupGasket`<br>**滤杯与导流**　`PF_Body`、`PF_Basket58`、`PF_SpoutUnion`、`PF_DualSpout`<br>**握柄**　`PF_Ferrule`、`PF_WalnutGrip`、`PF_EndCap` |
 | `03_Controls_Gauge` | 13 | **双针仪表**　`GaugeCase`、`GaugeDualDial`、`GaugeGlass`、`Needle_Brew`、`Needle_Steam`<br>**温控**　`PID_Module`、`PID_Digits`、`PID_Plus`、`PID_Minus`<br>**操作件**　`PowerToggle`、`BrewLever`、`SteamKnob`、`HotWaterKnob` |
-| `04_WaterTank_DripTray` | 12 | **储水**　`WaterTank`、`TankHandle`、`TankLevelScale`、`TankCover`<br>**检修与储物**　`ServiceLid`、`LidHingePin`、`LidDamper`、`DryBeanBin`<br>**接水与导向**　`DripTrayBasin`、`GrateFrame`、`GrateSlats`、`TrayRails` |
+| `04_WaterTank_DripTray` | 12 | **储水**　`WaterTank`、`TankHandle`、`TankLevelScale`、`TankCover`<br>**铰链豆仓盖 / 检修与储豆**　`ServiceLid`（后铰豆仓盖 / 检修盖）、`LidHingePin`、`LidDamper`、`DryBeanBin`（独立干燥储豆盒）<br>**接水与导向**　`DripTrayBasin`、`GrateFrame`、`GrateSlats`、`TrayRails` |
 | `05_Steam_HotWater` | 6 | **球接与蒸汽组件**　`SteamSocket`、`SteamBall`、`SteamTube`、`SteamSleeve`、`SteamTip`<br>**热水出口**　`HotWaterSpout` |
 
 ### 辅助集合
@@ -112,7 +113,7 @@ F1 在求值网格上从测点两侧相向发射射线，计算两次命中位�
 
 | 机构 | 控制对象与约束 | 局部限位 | 动画峰值 | 起动 → 到位 → 开始复位 → 归零 |
 | --- | --- | --- | --- | --- |
-| 后铰上盖 | `LidPivot` · `LIMIT_ROTATION` | X 0° 至 85° | X 80° | F5 → F34 → F97 → F116 |
+| 铰链豆仓盖 / 检修盖 | `LidPivot` · `LIMIT_ROTATION` | X 0° 至 85° | X 80° | F5 → F34 → F97 → F116 |
 | 接水盘 | `TraySlide` · `LIMIT_LOCATION` | Y 0 至 120 | Y 110 | F44 → F59 → F90 → F112 |
 | 手柄旋锁 | `PF_Twist` · `LIMIT_ROTATION` | Z 0° 至 34° | Z 32° | F44 → F56 → F102 → F114 |
 | 手柄升降 | `PF_Drop` · `LIMIT_LOCATION` | Z −60 至 0 | Z −58 | F57 → F73 → F89 → F101 |
