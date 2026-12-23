@@ -1,0 +1,27 @@
+# Local scratch & intermediate renders
+work/
+logs/
+tmp/
+
+# Local handoff blueprint (contains workstation paths & order metadata; never push publicly)
+HANDOFF.md
+
+# Blender backup files
+*.blend1
+*.blend2
+*.blend@
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets & OS junk
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
